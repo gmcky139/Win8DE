@@ -100,6 +100,7 @@ echo "🧹 Removing Wayland session labwc-win8"
 
 if [ -f "$WAYLAND_SESSION_DST" ]; then
     sudo rm -v "$WAYLAND_SESSION_DST"
+    sudo rm -f /usr/local/bin/win8de-session
 else
     echo "⚠️  Wayland session file not found"
 fi

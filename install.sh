@@ -14,6 +14,10 @@ SDDM_DST="/usr/share/sddm/themes/Win8Login"
 WAYLAND_SESSION_SRC="$ROOT_DIR/assets/wayland-sessions/labwc-win8.desktop"
 WAYLAND_SESSION_DST="/usr/share/wayland-sessions/labwc-win8.desktop"
 
+if (( EUID == 0 )); then
+    echo "Run ./install.sh as your desktop user. It uses sudo for system files." >&2
+    exit 1
+fi
 echo "🔨 Building projects first"
 "$ROOT_DIR/build.sh"
 
@@ -83,6 +87,7 @@ fi
 
 sudo mkdir -p "$CONFIG_DST"
 sudo cp -a "$ASSET_SRC/." "$CONFIG_DST/"
+"$ROOT_DIR/link-config.sh"
 
 
 # ------------------------------------------------------------
@@ -112,6 +117,7 @@ if [ ! -f "$WAYLAND_SESSION_SRC" ]; then
     exit 1
 fi
 
+sudo install -m 0755 "$ROOT_DIR/assets/wayland-sessions/win8de-session" /usr/local/bin/win8de-session
 sudo install -v -m 0644 \
     "$WAYLAND_SESSION_SRC" \
     "$WAYLAND_SESSION_DST"

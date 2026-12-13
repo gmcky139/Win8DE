@@ -98,24 +98,19 @@ so it will be easier to put in configs and autostart
 
 it will remove binaries from `/usr/local/bin/`
 
-## Use It Like seperate DE ##
+## Win8DE session
 
-it will use different config file so that your current config is not affected.
-create a copy of config folder and paste it with diff name like labwc2 hypr2 etc.
+Run `./install.sh` as your desktop user and select `labwc-win8` at login.
+The installer links `~/.config/labwc3` to this checkout’s `assets/labwc3`.
+Other users can run `./link-config.sh` in their own checkout. Existing
+configurations are preserved. The launcher falls back to `/usr/share/labwc3`
+if the user configuration is missing or incomplete.
 
-find your compositors config loading command and make a .desktop file like this **example**.
-
-`[Desktop Entry]`\
-`Name=labwc-win8`\
-`Comment=A wayland stacking compositor`\
-`Exec=labwc -C /usr/share/labwc3`\
-`Icon=labwc`\
-`Type=Application`\
-`DesktopNames=labwc;wlroots`
-
-and **paste** it in `/usr/local/share/wayland-sessions/`
-
-and at ***login choose this session.***
+Keep this checkout on your customized branch. Edits and branch switches
+change the live configuration. Log out and back in to apply startup changes.
+Uninstalling leaves the user configuration in place. To return to the
+system configuration, remove only the symlink with
+`test -L ~/.config/labwc3 && unlink ~/.config/labwc3`.
 
 
 

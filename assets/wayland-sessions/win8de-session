@@ -1,0 +1,9 @@
+#!/bin/sh
+config="$HOME/.config/labwc3"
+for file in rc.xml environment autostart; do
+    if ! test -r "$config/$file"; then
+        config=/usr/share/labwc3
+        break
+    fi
+done
+exec labwc -C "$config/"
