@@ -300,7 +300,7 @@ updated version in /usr/share/docs/labwc/rc.xml.all
       <action name="Execute" command="lxqt-runner"/>
     </keybind>
     <keybind key="W-l">
-      <action name="Execute" command="Win8Lock"/>
+      <action name="Execute" command="swaylock -f"/>
     </keybind>
     <!-- For qterminal dropdown -->
     <keybind key="F12">

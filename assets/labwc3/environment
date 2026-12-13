@@ -78,3 +78,5 @@
 # XKB_DEFAULT_OPTIONS=grp:shift_caps_toggle,compose:ralt
 
 QT_QPA_PLATFORMTHEME=qt6ct
+
+QT_IM_MODULE=fcitx

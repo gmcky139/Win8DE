@@ -4,6 +4,11 @@
 
 # Set background color or image (below the desktop):
 #swaybg -i /home/bharat/.config/hypr/wallpaper/n5tTVYg.jpeg  >/dev/null 2>&1 &
+# Start the input method before desktop applications.
+if command -v fcitx5 >/dev/null 2>&1; then
+    fcitx5 -d
+fi
+
 Win8Wall &
 
 # Faster startup for GTK apps:
@@ -42,9 +47,9 @@ Win8Start &
 # Screen locking can be configured in Session Settings
 # Turn off display(s) after 5 minutes:
 swayidle -w \
-           timeout 300 'Win8Lock' \
+           timeout 300 'swaylock -f' \
            timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-           before-sleep 'Win8Lock' &
+           before-sleep 'swaylock -f' &
 
 
 kdeconnect-indicator &
