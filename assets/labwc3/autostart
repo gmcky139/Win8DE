@@ -1,3 +1,8 @@
+# Apply the user's monitor layout when a matching profile is available.
+if command -v kanshi >/dev/null 2>&1 && [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/kanshi/config" ]; then
+    kanshi &
+fi
+
 # Example autostart file for a labwc LXQt session
 # Applications started here won't be closed by `lxqt-leave --logout` and settings can be lost
 # Preferred place for starting wayland-only applications
@@ -26,15 +31,6 @@ Win8Start &
 # deskicons
 #FreeDesktopIcons &
 
-# Configure output directives such as mode, position, scale and transform.
-# Use wlr-randr to get your output names
-# Example ~/.config/kanshi/config below:
-#   profile {
-#     output HDMI-A-1 position 1366,0
-#     output eDP-1 position 0,0
-#   }
-# kanshi >/dev/null 2>&1 &
-# wdisplays can be used as well on the fly
 
 #
 # Note that in the context of idle system power management, it is *NOT* a good
