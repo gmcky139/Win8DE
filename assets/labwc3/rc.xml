@@ -798,8 +798,4 @@ updated version in /usr/share/docs/labwc/rc.xml.all
     <increment>0.2</increment>
     <useFilter>true</useFilter>
   </magnifier>
-
-  <windowRules>
-    <windowRule identifier="*" serverDecoration="no"/>
-  </windowRules>
 </labwc_config>
