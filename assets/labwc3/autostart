@@ -14,7 +14,11 @@ if command -v fcitx5 >/dev/null 2>&1; then
     fcitx5 -d
 fi
 
-Win8Wall &
+if [ -x "$HOME/.local/bin/Win8Wall" ]; then
+    "$HOME/.local/bin/Win8Wall" &
+else
+    Win8Wall &
+fi
 
 # Faster startup for GTK apps:
 dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY > /dev/null 2>&1 &

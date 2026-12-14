@@ -85,6 +85,8 @@ int main(int argc, char *argv[])
         // LayerShell setup
         // ----------------------------------------------------
         auto layerWindow = LayerShellQt::Window::get(window);
+        layerWindow->setScreen(screen);
+        qInfo() << "Wallpaper layer output:" << screen->name() << screen->geometry();
         layerWindow->setLayer(LayerShellQt::Window::LayerBackground);
         layerWindow->setKeyboardInteractivity(
             LayerShellQt::Window::KeyboardInteractivityNone);

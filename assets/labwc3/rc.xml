@@ -602,16 +602,8 @@ updated version in /usr/share/docs/labwc/rc.xml.all
       </mousebind>
     </context>
     <context name="Root">
-      <mousebind button="Left" action="Press">
-        <action name="ShowMenu" menu="root-menu"/>
-      </mousebind>
       <mousebind button="Right" action="Press">
-        <action name="ShowMenu" menu="root-menu"/>
-      </mousebind>
-      <mousebind button="Middle" action="Press">
-        <action name="ShowMenu" menu="root-menu"/>
-        <!-- openbox default, swap with above line to activate -->
-        <!-- <action name="ShowMenu" menu="client-list-combined-menu" /> -->
+        <action name="ShowMenu" menu="root-menu" />
       </mousebind>
       <mousebind direction="Up" action="Scroll">
         <action name="GoToDesktop" to="left" wrap="yes"/>
