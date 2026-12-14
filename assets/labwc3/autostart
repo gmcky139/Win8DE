@@ -25,8 +25,12 @@ Win8Corner &
 # running apps
 list-windows &
 
-# win8Start
-Win8Start &
+# Prefer a user build when installed.
+if [ -x "$HOME/.local/bin/Win8Start" ]; then
+    "$HOME/.local/bin/Win8Start" &
+else
+    Win8Start &
+fi
 
 # deskicons
 #FreeDesktopIcons &

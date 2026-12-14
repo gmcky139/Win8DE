@@ -1844,21 +1844,22 @@ int main(int argc, char *argv[]) {
     }
   }
   
-  // 2️⃣ Fallback → first available screen
+  // Keep the preferred output across boots with a disconnected monitor.
   if (!chosenScreen && !screens.isEmpty()) {
     chosenScreen = screens.first();
-    writePreferredOutput(chosenScreen->name());
-    qDebug() << "🖥 Monitor config missing → saved default:"
-    << chosenScreen->name();
+    if (preferredOutput.isEmpty())
+      writePreferredOutput(chosenScreen->name());
+    else
+      qWarning() << "Preferred Start output unavailable:" << preferredOutput;
   }
-  
-  // 3️⃣ Bind LayerShell to chosen output
+
   if (chosenScreen) {
     window->setScreen(chosenScreen);
-    
-    qDebug() << "🖥 Start menu bound to:" << chosenScreen->name();
+    layerWindow->setScreen(chosenScreen);
+    qInfo() << "Start layer output:" << layerWindow->screen()->name()
+            << chosenScreen->geometry();
   }
-  
+
   // Rest stays the same
   layerWindow->setKeyboardInteractivity(
     LayerShellQt::Window::KeyboardInteractivityExclusive);
